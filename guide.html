@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#192638">
+  <title>MIT IT Quick Help | Quick Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    :root { --burgundy: #84283b; --navy: #192638; --pink: #fcf2f3; --white: #fff; font-family: "DM Sans", sans-serif; color: var(--navy); background: var(--pink); }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+    main { width: min(100%, 900px); padding: clamp(22px, 4vw, 42px); border: 1px solid #eedfe2; border-radius: 22px; background: var(--white); box-shadow: 0 14px 38px rgba(25, 38, 56, .07); }
+    h1 { margin: 0 0 10px; font-size: clamp(28px, 5vw, 42px); line-height: 1.15; }
+    p { margin: 0 0 24px; color: #4d5867; }
+    figure { margin: 0; }
+    figure img { display: block; width: 100%; height: auto; max-height: 72vh; object-fit: contain; border-radius: 12px; background: #f7f7f7; }
+    .back-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; color: var(--burgundy); font-weight: 800; text-decoration: none; }
+    .back-link:hover { text-decoration: underline; }
+    .error { padding: 18px; border-radius: 12px; background: var(--pink); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 id="guide-title">Quick Guide</h1>
+    <p id="guide-description">Follow this step-by-step guide.</p>
+    <figure id="guide-content"></figure>
+    <a class="back-link" href="./index.html#quick-guides">← Back to all guides</a>
+  </main>
+  <script>
+    const guides = {
+      "password-reset": {
+        title: "Password Reset",
+        description: "Follow the steps to reset your password and regain access to your account.",
+        image: "MIT%20Reset%20Your%20Password%20Poster.png",
+        alt: "Password reset instructions"
+      },
+      "mfa-setup": {
+        title: "MFA Setup",
+        description: "Set up multi-factor authentication to add an extra layer of account security.",
+        image: "MFA%20setup.png",
+        alt: "Multi-factor authentication setup instructions"
+      },
+      "student-email": {
+        title: "Student Email",
+        description: "Learn how to access and use your student email for MIT communications.",
+        image: "Access%20mit%20gmail.png",
+        alt: "Student email access instructions"
+      },
+      wifi: {
+        title: "Wi-Fi",
+        description: "Get your device connected to the campus wireless network.",
+        image: "connect%20to%20wi-fi.png",
+        alt: "Campus Wi-Fi connection instructions"
+      },
+      printing: {
+        title: "Printing",
+        description: "Find out how to prepare and print documents on campus.",
+        image: "printing.png",
+        alt: "Campus printing instructions"
+      },
+      "microsoft-365": {
+        title: "Microsoft 365",
+        description: "Explore the essential Microsoft 365 tools available for your studies.",
+        image: "MIT%20Microsoft%20365%20Student%20Guide.png",
+        alt: "Microsoft 365 student guide"
+      }
+    };
+    const guide = guides[new URLSearchParams(location.search).get("guide")];
+    const title = document.getElementById("guide-title");
+    const description = document.getElementById("guide-description");
+    const content = document.getElementById("guide-content");
+    if (!guide) {
+      title.textContent = "Guide not found";
+      description.textContent = "Choose a guide from the quick guides page.";
+      content.className = "error";
+      content.textContent = "This guide link is missing or invalid.";
+    } else {
+      document.title = `${guide.title} | MIT IT Quick Help`;
+      title.textContent = guide.title;
+      description.textContent = guide.description;
+      const image = document.createElement("img");
+      image.src = `https://raw.githubusercontent.com/snandiweera/mit-it-quick-help/main/${guide.image}`;
+      image.alt = guide.alt;
+      image.loading = "eager";
+      content.append(image);
+    }
+  </script>
+</body>
+</html>
