@@ -247,7 +247,11 @@
       const placeholder = isPlaceholder(item.url);
       const label = type === "guide" ? "View Guide" : "Watch video";
       return `<div class="card-bottom">
-        <a id="${type}-${item.id}-link" class="button button-primary canva-button ${placeholder ? "placeholder-link" : ""}" href="${escapeHTML(placeholder ? "#" : item.url)}" ${placeholder ? "" : 'target="_blank" rel="noopener noreferrer"'} aria-label="${label}: ${escapeHTML(item.title)}${placeholder ? " (placeholder URL; edit before use)" : " (opens in a new tab)"}">${label} <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+        <a
+  id="${type}-${item.id}-link"
+  class="button button-primary canva-button ${placeholder ? "placeholder-link" : ""}"
+  href="${escapeHTML(placeholder ? "#" : item.url)}"
+>
       </div>`;
     }
     document.getElementById("guides-grid").innerHTML = guides.map(item => `
