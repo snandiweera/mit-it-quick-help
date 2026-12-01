@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
- <head>
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#192638">
@@ -10,215 +10,35 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
   <style>
-    :root {
-      --burgundy: #84283b;
-      --navy: #192638;
-      --pink: #fcf2f3;
-      --white: #ffffff;
-      --radius: 22px;
-      --shadow: 0 14px 38px rgba(25, 38, 56, .07);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--white); color: var(--navy); font-family: "DM Sans", sans-serif; line-height: 1.55; }
-    button, input, select, textarea { font-family: "DM Sans", sans-serif; }
-    a { color: inherit; }
-    a:focus-visible, button:focus-visible { outline: 3px solid var(--burgundy); outline-offset: 4px; }
-    .container { width: min(100% - 40px, 1160px); margin-inline: auto; }
-    .site-header { border-bottom: 1px solid rgba(25,38,56,.09); background: var(--white); }
-    .header-inner { min-height: 86px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { display: flex; align-items: center; gap: 13px; min-width: 0; }
-    .logo-placeholder { display: inline-flex; align-items: center; justify-content: center; width: 240px; height: 100px; }
-    .logo-placeholder img { display: block; width: 100%; height: 100%; object-fit: contain; }
-    .brand-name { font-size: 17px; font-weight: 800; line-height: 1.2; }
-    .header-link { font-size: 13px; font-weight: 800; text-decoration: none; white-space: nowrap; }
-    .header-link:hover, .text-link:hover { color: var(--burgundy); text-decoration: underline; }
-    .hero { background: var(--burgundy); color: var(--white); overflow: hidden; }
-    .hero-inner { position: relative; padding-block: 78px 86px; }
-    .hero-inner::after { content: ""; position: absolute; width: 430px; height: 430px; border: 1px solid rgba(255,255,255,.13); border-radius: 50%; top: -145px; right: -160px; box-shadow: 0 0 0 75px rgba(255,255,255,.025), 0 0 0 150px rgba(255,255,255,.025); pointer-events: none; }
-    .hero-content { position: relative; z-index: 1; max-width: 720px; }
-    .eyebrow { margin: 0 0 20px; color: #f4cbd3; font-size: 12px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
-    h1, h2, h3, p { margin-top: 0; }
-    h1 { margin-bottom: 20px; font-size: clamp(48px, 8vw, 82px); line-height: 1.05; letter-spacing: -.055em; }
-    .hero-copy { max-width: 600px; margin-bottom: 32px; color: #f5e8eb; font-size: clamp(16px, 2vw, 19px); }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 12px 20px; border: 2px solid transparent; border-radius: 12px; font-size: 14px; font-weight: 800; line-height: 1.3; text-align: center; text-decoration: none; transition: transform .18s ease, background .18s ease, color .18s ease; cursor: pointer; }
-    .button:hover { transform: translateY(-2px); }
-    .button svg { width: 17px; height: 17px; flex: none; }
-    .button-primary { background: var(--burgundy); color: var(--white); }
-    .button-primary:hover { background: #6c2030; }
-    .button-light { background: var(--white); color: var(--navy); }
-    .button-light:hover { background: var(--pink); }
-    .button-outline { border-color: rgba(255,255,255,.5); color: var(--white); }
-    .button-outline:hover { background: rgba(255,255,255,.1); }
-    .section { padding-block: 74px 82px; scroll-margin-top: 20px; }
-    .section-heading { max-width: 670px; margin-bottom: 30px; }
-    .section-kicker { margin: 0 0 12px; color: var(--burgundy); font-size: 12px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
-    h2 { margin-bottom: 10px; font-size: clamp(32px, 4vw, 46px); line-height: 1.12; letter-spacing: -.04em; }
-    .section-intro { margin-bottom: 0; color: #4d5867; font-size: 16px; }
-    .grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
-    .card { display: flex; flex-direction: column; min-width: 0; min-height: 280px; padding: 25px; background: var(--white); border: 1px solid #e9e4e5; border-radius: var(--radius); box-shadow: var(--shadow); }
-    .card-icon { display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: 22px; border-radius: 13px; background: var(--pink); color: var(--burgundy); }
-    .card-icon svg { width: 22px; height: 22px; }
-    .card h3 { margin-bottom: 8px; font-size: 20px; line-height: 1.25; letter-spacing: -.02em; }
-    .card p { margin-bottom: 22px; color: #4d5867; font-size: 14px; }
-    .card-bottom { margin-top: auto; }
-    .card .button { width: 100%; }
-    .videos { background: var(--pink); }
-    .videos h2 { color: var(--navy); font-size: clamp(31px, 4vw, 44px); letter-spacing: -.025em; }
-    .video-card { border-color: #eedfe2; }
-    .video-visual { position: relative; display: grid; place-items: center; height: 126px; margin-bottom: 20px; overflow: hidden; border-radius: 14px; background: var(--navy); color: var(--white); }
-    .video-preview { display: block; width: 100%; height: 100%; object-fit: cover; }
-    .play-disc { position: absolute; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--white); color: var(--burgundy); }
-    .play-disc svg { width: 23px; height: 23px; margin-left: 3px; }
-    .support { padding-block: 76px; }
-    .support-panel { display: flex; flex-direction: column; align-items: flex-start; gap: 25px; padding: 35px; border-radius: 26px; background: var(--navy); color: var(--white); }
-    .support-panel h2 { margin-bottom: 9px; }
-    .support-panel p { margin-bottom: 0; color: #e4e8ee; }
-    .support-panel a { text-decoration: underline; }
-    .site-footer { padding-block: 28px; border-top: 1px solid #ebe7e8; }
-    .footer-inner { display: flex; flex-direction: column; gap: 6px; color: #4d5867; font-size: 13px; }
-    .footer-inner p { margin: 0; }
-    .footer-inner strong { color: var(--navy); }
-    .status { position: fixed; z-index: 10; right: 20px; bottom: 20px; max-width: min(380px, calc(100% - 40px)); padding: 14px 18px; border-radius: 12px; background: var(--navy); color: var(--white); box-shadow: 0 12px 32px rgba(25,38,56,.25); font-size: 14px; }
-    .status[hidden] { display: none; }
-    @media (min-width: 640px) {
-      .container { width: min(100% - 64px, 1160px); }
-      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .footer-inner { flex-direction: row; align-items: center; justify-content: space-between; }
-    }
-    @media (min-width: 900px) {
-      .hero-inner { padding-block: 102px 112px; }
-      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-      .card { padding: 28px; }
-      .support-panel { flex-direction: row; align-items: center; justify-content: space-between; padding: 45px 50px; }
-      .support-panel > div { max-width: 650px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .button { transition: none; }
-    }
-    @media (max-width: 600px) {
-      .header-inner { min-height: 68px; gap: 8px; padding-block: 8px; }
-      .logo-placeholder { width: 122px; height: 48px; }
-      .brand { gap: 6px; }
-      .brand-name { font-size: 13px; }
-      .header-link { font-size: 11px; }
-    }
+    :root{--burgundy:#84283b;--navy:#192638;--pink:#fcf2f3;--white:#fff;--radius:22px;--shadow:0 14px 38px rgba(25,38,56,.07)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--white);color:var(--navy);font-family:"DM Sans",sans-serif;line-height:1.55}a{color:inherit}a:focus-visible{outline:3px solid var(--burgundy);outline-offset:4px}.container{width:min(100% - 40px,1160px);margin-inline:auto}.site-header{border-bottom:1px solid rgba(25,38,56,.09);background:var(--white)}.header-inner{min-height:86px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:13px;min-width:0}.logo-placeholder{display:inline-flex;align-items:center;justify-content:center;width:240px;height:100px}.logo-placeholder img{display:block;width:100%;height:100%;object-fit:contain}.brand-name{font-size:17px;font-weight:800;line-height:1.2}.header-link{font-size:13px;font-weight:800;text-decoration:none;white-space:nowrap}.header-link:hover{color:var(--burgundy);text-decoration:underline}.hero{background:var(--burgundy);color:var(--white);overflow:hidden}.hero-inner{position:relative;padding-block:78px 86px}.hero-content{position:relative;z-index:1;max-width:720px}.eyebrow{margin:0 0 20px;color:#f4cbd3;font-size:12px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}h1,h2,h3,p{margin-top:0}h1{margin-bottom:20px;font-size:clamp(48px,8vw,82px);line-height:1.05;letter-spacing:-.055em}.hero-copy{max-width:600px;margin-bottom:32px;color:#f5e8eb;font-size:clamp(16px,2vw,19px)}.actions{display:flex;flex-wrap:wrap;gap:12px}.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 20px;border:2px solid transparent;border-radius:12px;font-size:14px;font-weight:800;text-align:center;text-decoration:none;transition:transform .18s ease,background .18s ease}.button:hover{transform:translateY(-2px)}.button svg{width:17px;height:17px}.button-primary{background:var(--burgundy);color:var(--white)}.button-primary:hover{background:#6c2030}.button-light{background:var(--white);color:var(--navy)}.button-light:hover{background:var(--pink)}.button-outline{border-color:rgba(255,255,255,.5);color:var(--white)}.button-outline:hover{background:rgba(255,255,255,.1)}.section{padding-block:74px 82px;scroll-margin-top:20px}.section-heading{max-width:670px;margin-bottom:30px}.section-kicker{margin:0 0 12px;color:var(--burgundy);font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}h2{margin-bottom:10px;font-size:clamp(32px,4vw,46px);line-height:1.12;letter-spacing:-.04em}.section-intro{margin-bottom:0;color:#4d5867;font-size:16px}.grid{display:grid;grid-template-columns:1fr;gap:16px}.card{display:flex;flex-direction:column;min-width:0;min-height:280px;padding:25px;background:var(--white);border:1px solid #e9e4e5;border-radius:var(--radius);box-shadow:var(--shadow)}.card-icon{display:grid;place-items:center;width:46px;height:46px;margin-bottom:22px;border-radius:13px;background:var(--pink);color:var(--burgundy)}.card-icon svg{width:22px;height:22px}.card h3{margin-bottom:8px;font-size:20px;line-height:1.25}.card p{margin-bottom:22px;color:#4d5867;font-size:14px}.card-bottom{margin-top:auto}.card .button{width:100%}.videos{background:var(--pink)}.videos h2{color:var(--navy);font-size:clamp(31px,4vw,44px)}.video-card{border-color:#eedfe2}.video-visual{position:relative;display:grid;place-items:center;height:126px;margin-bottom:20px;overflow:hidden;border-radius:14px;background:var(--navy);color:var(--white)}.video-preview{display:block;width:100%;height:100%;object-fit:cover}.play-disc{position:absolute;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--white);color:var(--burgundy)}.play-disc svg{width:23px;height:23px;margin-left:3px}.support{padding-block:76px}.support-panel{display:flex;flex-direction:column;align-items:flex-start;gap:25px;padding:35px;border-radius:26px;background:var(--navy);color:var(--white)}.support-panel p{margin-bottom:0;color:#e4e8ee}.support-panel a{text-decoration:underline}.site-footer{padding-block:28px;border-top:1px solid #ebe7e8}.footer-inner{display:flex;flex-direction:column;gap:6px;color:#4d5867;font-size:13px}.footer-inner p{margin:0}.footer-inner strong{color:var(--navy)}@media(min-width:640px){.container{width:min(100% - 64px,1160px)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-inner{flex-direction:row;align-items:center;justify-content:space-between}}@media(min-width:900px){.hero-inner{padding-block:102px 112px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.card{padding:28px}.support-panel{flex-direction:row;align-items:center;justify-content:space-between;padding:45px 50px}}@media(max-width:600px){.header-inner{min-height:68px;padding-block:8px}.logo-placeholder{width:122px;height:48px}.brand{gap:6px}.brand-name{font-size:13px}.header-link{font-size:11px}}
   </style>
- </head>
- <body>
-  <header class="site-header">
-   <div class="container header-inner">
-    <div class="brand">
-     <a id="mit-logo-link" href="https://mit.edu.au" aria-label="Melbourne Institute of Technology website">
-      <span id="mit-logo-placeholder" class="logo-placeholder"><img id="mit-logo.png" src="./mit-logo.png" alt="Melbourne Institute of Technology logo" loading="eager"></span>
-     </a>
-     <span id="brand-name" class="brand-name">Student IT Help</span>
-    </div>
-    <nav aria-label="Header navigation"><a id="header-guides-link" class="header-link" href="#quick-guides">Explore guides ↓</a></nav>
-   </div>
-  </header>
-  <main>
-   <section id="home" class="hero" aria-labelledby="hero-title">
-    <div class="container hero-inner">
-     <div class="hero-content">
-      <p class="eyebrow">MIT STUDENT SUPPORT</p>
-      <h1 id="hero-title">Quick help hub</h1>
-      <p class="hero-copy">Find practical guides and video tutorials for common Melbourne Institute of Technology tasks, all in one place.</p>
-      <nav class="actions" aria-label="Explore help topics">
-       <a id="hero-guides-link" class="button button-light" href="#quick-guides">Quick Guides <i data-lucide="arrow-right" aria-hidden="true"></i></a>
-       <a id="hero-videos-link" class="button button-outline" href="#video-tutorials">Video Tutorials <i data-lucide="play" aria-hidden="true"></i></a>
-      </nav>
-     </div>
-    </div>
-   </section>
-   <section id="quick-guides" class="section" aria-labelledby="guides-title">
-    <div class="container">
-     <div class="section-heading"><p class="section-kicker">FIND YOUR WAY</p><h2 id="guides-title">Quick Guides</h2><p class="section-intro">Straightforward help for the tools and services you use every day.</p></div>
-     <div id="guides-grid" class="grid" aria-label="Quick guide cards"></div>
-    </div>
-   </section>
-   <section id="video-tutorials" class="section videos" aria-labelledby="videos-title">
-    <div class="container">
-     <div class="section-heading"><p class="section-kicker">LEARN BY WATCHING</p><h2 id="videos-title">VIDEO TUTORIALS</h2><p class="section-intro">Watch step-by-step tutorials for common MIT technology tasks.</p></div>
-     <div id="videos-grid" class="grid" aria-label="Video tutorial cards"></div>
-    </div>
-   </section>
-   <section id="more-help" class="support" aria-labelledby="support-title">
-    <div class="container">
-     <div class="support-panel">
-      <div><h2 id="support-title">Need more help?</h2><p>Please log in to <a href="https://servicedesk.mit.edu.au">servicedesk.mit.edu.au</a> and launch a ticket, or email <a href="mailto:servicedesk@mit.edu.au">servicedesk@mit.edu.au</a>, or call <a href="tel:+61386006725">+61 3 8600 6725</a>.</p></div>
-      <a id="mit-website-link" class="button button-light" href="https://servicedesk.mit.edu.au">Visit IT service desk</a>
-     </div>
-    </div>
-   </section>
-  </main>
-  <footer class="site-footer">
-   <div class="container footer-inner"><p><strong>Melbourne Institute of Technology</strong> · MIT IT Quick Help · Student technology support</p><p><a id="footer-website-link" href="https://mit.edu.au">www.mit.edu.au</a></p></div>
-  </footer>
-  <div id="link-status" class="status" role="status" aria-live="polite" hidden></div>
-  <script>
-    const GUIDE_URLS = {
-      passwordReset: "https://raw.githubusercontent.com/snandiweera/mit-it-quick-help/main/MIT%20Reset%20Your%20Password%20Poster.png",
-      mfaSetup: "https://raw.githubusercontent.com/snandiweera/mit-it-quick-help/main/MFA%20setup.png",
-      studentEmail: "https://raw.githubusercontent.com/snandiweera/mit-it-quick-help/main/Access%20mit%20gmail.png",
-      wifi: "https://raw.githubusercontent.com/snandiweera/mit-it-quick-help/main/connect%20to%20wi-fi.png",
-      printing: "https://raw.githubusercontent.com/snandiweera/mit-it-quick-help/main/printing.png",
-      microsoft365: "https://raw.githubusercontent.com/snandiweera/mit-it-quick-help/main/MIT%20Microsoft%20365%20Student%20Guide.png"
-    };
-    const VIDEO_ASSET_URL = "https://raw.githubusercontent.com/snandiweera/mit-it-quick-help/main/Creating%20private%20channels%20in%20Teams%201.mp4";
-    const VIDEO_URLS = {
-      privateTeamsChannels: "./watch-video.html",
-      campusWifi: "#",
-      microsoft365: "#"
-    };
-    const guides = [
-      { id: "password-reset", title: "Password Reset", description: "Follow the steps to reset your password and regain access to your account.", icon: "key-round", url: GUIDE_URLS.passwordReset },
-      { id: "mfa-setup", title: "MFA Setup", description: "Set up multi-factor authentication to add an extra layer of account security.", icon: "shield-check", url: GUIDE_URLS.mfaSetup },
-      { id: "student-email", title: "Student Email", description: "Learn how to access and use your student email for MIT communications.", icon: "mail", url: GUIDE_URLS.studentEmail },
-      { id: "wifi", title: "Wi-Fi", description: "Get your device connected to the campus wireless network.", icon: "wifi", url: GUIDE_URLS.wifi },
-      { id: "printing", title: "Printing", description: "Find out how to prepare and print documents on campus.", icon: "printer", url: GUIDE_URLS.printing },
-      { id: "microsoft-365", title: "Microsoft 365", description: "Explore the essential Microsoft 365 tools available for your studies.", icon: "grid-2x2", url: GUIDE_URLS.microsoft365 }
-    ];
-    const videos = [
-      { id: "private-teams-channels", title: "Creating Private Channels in Teams", description: "Learn how to create and manage private channels in Microsoft Teams.", url: VIDEO_URLS.privateTeamsChannels, previewUrl: VIDEO_ASSET_URL },
-      { id: "campus-wifi", title: "Connecting to Campus Wi-Fi", description: "Learn how to connect your device to campus Wi-Fi.", url: VIDEO_URLS.campusWifi },
-      { id: "using-microsoft-365", title: "Using Microsoft 365", description: "Explore essential Microsoft 365 tools and services.", url: VIDEO_URLS.microsoft365 }
-    ];
-    function escapeHTML(value) { return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[char]); }
-    function isPlaceholder(url) { return !url || url === "#" || url.startsWith("["); }
-    function linkMarkup(item, type) {
-      const placeholder = isPlaceholder(item.url);
-      const label = type === "guide" ? "View Guide" : "Watch Video";
-      return `<div class="card-bottom"><a id="${type}-${item.id}-link" class="button button-primary ${placeholder ? "placeholder-link" : ""}" href="${escapeHTML(placeholder ? "#" : item.url)}" aria-label="${label}: ${escapeHTML(item.title)}">${label}<i data-lucide="${type === "guide" ? "arrow-right" : "play"}" aria-hidden="true"></i></a></div>`;
-    }
-    document.getElementById("guides-grid").innerHTML = guides.map(item => `<article id="guide-${item.id}" class="card"><span class="card-icon" aria-hidden="true"><i data-lucide="${item.icon}"></i></span><h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.description)}</p>${linkMarkup(item, "guide")}</article>`).join("");
-    document.getElementById("videos-grid").innerHTML = videos.map(item => {
-      const preview = item.previewUrl
-        ? `<video class="video-preview" muted playsinline preload="metadata" aria-hidden="true"><source src="${escapeHTML(item.previewUrl)}" type="video/mp4"></video>`
-        : "";
-      return `<article id="video-${item.id}" class="card video-card"><div class="video-visual" aria-hidden="true">${preview}<span class="play-disc"><i data-lucide="play" fill="currentColor"></i></span></div><h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.description)}</p>${linkMarkup(item, "video")}</article>`;
-    }).join("");
-    document.querySelectorAll(".video-preview").forEach(video => {
-      video.addEventListener("loadedmetadata", () => {
-        if (Number.isFinite(video.duration) && video.duration > 0) {
-          video.currentTime = Math.min(1, video.duration / 2);
-        }
-      }, { once: true });
-    });
-    if (window.lucide) lucide.createIcons();
-    let statusTimer;
-    document.addEventListener("click", event => {
-      const link = event.target.closest("a.placeholder-link");
-      if (!link) return;
-      event.preventDefault();
-      const status = document.getElementById("link-status");
-      status.textContent = "This link is waiting for the real tutorial URL.";
-      status.hidden = false;
-      clearTimeout(statusTimer);
-      statusTimer = setTimeout(() => { status.hidden = true; }, 6000);
-    });
-  </script>
- </body>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><div class="brand"><a href="https://mit.edu.au" aria-label="Melbourne Institute of Technology website"><span class="logo-placeholder"><img src="./mit-logo.png" alt="Melbourne Institute of Technology logo"></span></a><span class="brand-name">Student IT Help</span></div><nav aria-label="Header navigation"><a class="header-link" href="#quick-guides">Explore guides ↓</a></nav></div></header>
+<main>
+<section class="hero"><div class="container hero-inner"><div class="hero-content"><p class="eyebrow">MIT STUDENT SUPPORT</p><h1>Quick help hub</h1><p class="hero-copy">Find practical guides and video tutorials for common Melbourne Institute of Technology tasks, all in one place.</p><nav class="actions" aria-label="Explore help topics"><a class="button button-light" href="#quick-guides">Quick Guides <i data-lucide="arrow-right"></i></a><a class="button button-outline" href="#video-tutorials">Video Tutorials <i data-lucide="play"></i></a></nav></div></div></section>
+<section id="quick-guides" class="section"><div class="container"><div class="section-heading"><p class="section-kicker">FIND YOUR WAY</p><h2>Quick Guides</h2><p class="section-intro">Straightforward help for the tools and services you use every day.</p></div><div id="guides-grid" class="grid" aria-label="Quick guide cards"></div></div></section>
+<section id="video-tutorials" class="section videos"><div class="container"><div class="section-heading"><p class="section-kicker">LEARN BY WATCHING</p><h2>VIDEO TUTORIALS</h2><p class="section-intro">Watch step-by-step tutorials for common MIT technology tasks.</p></div><div id="videos-grid" class="grid" aria-label="Video tutorial cards"></div></div></section>
+<section class="support"><div class="container"><div class="support-panel"><div><h2>Need more help?</h2><p>Please log in to <a href="https://servicedesk.mit.edu.au">servicedesk.mit.edu.au</a> and launch a ticket, or email <a href="mailto:servicedesk@mit.edu.au">servicedesk@mit.edu.au</a>.</p></div><a class="button button-light" href="https://servicedesk.mit.edu.au">Visit IT service desk</a></div></div></section>
+</main><footer class="site-footer"><div class="container footer-inner"><p><strong>Melbourne Institute of Technology</strong> · MIT IT Quick Help · Student technology support</p><p><a href="https://mit.edu.au">www.mit.edu.au</a></p></div></footer>
+<script>
+const guideData=[
+{id:"password-reset",title:"Password Reset",description:"Follow the steps to reset your password and regain access to your account.",icon:"key-round"},
+{id:"mfa-setup",title:"MFA Setup",description:"Set up multi-factor authentication to add an extra layer of account security.",icon:"shield-check"},
+{id:"student-email",title:"Student Email",description:"Learn how to access and use your student email for MIT communications.",icon:"mail"},
+{id:"wifi",title:"Wi-Fi",description:"Get your device connected to the campus wireless network.",icon:"wifi"},
+{id:"printing",title:"Printing",description:"Find out how to prepare and print documents on campus.",icon:"printer"},
+{id:"microsoft-365",title:"Microsoft 365",description:"Explore the essential Microsoft 365 tools available for your studies.",icon:"grid-2x2"}
+];
+const videoUrl="./watch-video.html";const videoAsset="https://raw.githubusercontent.com/snandiweera/mit-it-quick-help/main/Creating%20private%20channels%20in%20Teams%201.mp4";
+const videos=[{id:"private-teams-channels",title:"Creating Private Channels in Teams",description:"Learn how to create and manage private channels in Microsoft Teams.",url:videoUrl,preview:videoAsset},{id:"campus-wifi",title:"Connecting to Campus Wi-Fi",description:"Learn how to connect your device to campus Wi-Fi.",url:"#"},{id:"using-microsoft-365",title:"Using Microsoft 365",description:"Explore essential Microsoft 365 tools and services.",url:"#"}];
+const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const button=(item,type)=>`<div class="card-bottom"><a class="button button-primary" href="${esc(item.url)}" aria-label="${type==='guide'?'View Guide':'Watch Video'}: ${esc(item.title)}">${type==='guide'?'View Guide':'Watch Video'} <i data-lucide="${type==='guide'?'arrow-right':'play'}"></i></a></div>`;
+document.getElementById('guides-grid').innerHTML=guideData.map(item=>`<article class="card"><span class="card-icon" aria-hidden="true"><i data-lucide="${item.icon}"></i></span><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p>${button({title:item.title,url:`./guide.html?guide=${encodeURIComponent(item.id)}`},'guide')}</article>`).join('');
+document.getElementById('videos-grid').innerHTML=videos.map(item=>`<article class="card video-card"><div class="video-visual" aria-hidden="true">${item.preview?`<video class="video-preview" muted playsinline preload="metadata"><source src="${esc(item.preview)}" type="video/mp4"></video>`:''}<span class="play-disc"><i data-lucide="play" fill="currentColor"></i></span></div><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p>${button(item,'video')}</article>`).join('');
+document.querySelectorAll('.video-preview').forEach(video=>video.addEventListener('loadedmetadata',()=>{if(video.duration>0)video.currentTime=Math.min(1,video.duration/2)},{once:true}));
+if(window.lucide)lucide.createIcons();
+</script>
+</body>
 </html>
