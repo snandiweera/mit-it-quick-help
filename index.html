@@ -67,8 +67,9 @@
     .videos { background: var(--pink); }
     .videos h2 { color: var(--navy); font-size: clamp(31px, 4vw, 44px); letter-spacing: -.025em; }
     .video-card { border-color: #eedfe2; }
-    .video-visual { display: grid; place-items: center; height: 126px; margin-bottom: 20px; border-radius: 14px; background: var(--navy); color: var(--white); }
-    .play-disc { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--white); color: var(--burgundy); }
+    .video-visual { position: relative; display: grid; place-items: center; height: 126px; margin-bottom: 20px; overflow: hidden; border-radius: 14px; background: var(--navy); color: var(--white); }
+    .video-preview { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .play-disc { position: absolute; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--white); color: var(--burgundy); }
     .play-disc svg { width: 23px; height: 23px; margin-left: 3px; }
     .support { padding-block: 76px; }
     .support-panel { display: flex; flex-direction: column; align-items: flex-start; gap: 25px; padding: 35px; border-radius: 26px; background: var(--navy); color: var(--white); }
@@ -166,6 +167,7 @@
       printing: "https://raw.githubusercontent.com/snandiweera/mit-it-quick-help/main/printing.png",
       microsoft365: "https://raw.githubusercontent.com/snandiweera/mit-it-quick-help/main/MIT%20Microsoft%20365%20Student%20Guide.png"
     };
+    const VIDEO_ASSET_URL = "https://raw.githubusercontent.com/snandiweera/mit-it-quick-help/main/Creating%20private%20channels%20in%20Teams%201.mp4";
     const VIDEO_URLS = {
       privateTeamsChannels: "./watch-video.html",
       campusWifi: "#",
@@ -180,7 +182,7 @@
       { id: "microsoft-365", title: "Microsoft 365", description: "Explore the essential Microsoft 365 tools available for your studies.", icon: "grid-2x2", url: GUIDE_URLS.microsoft365 }
     ];
     const videos = [
-      { id: "private-teams-channels", title: "Creating Private Channels in Teams", description: "Learn how to create and manage private channels in Microsoft Teams.", url: VIDEO_URLS.privateTeamsChannels },
+      { id: "private-teams-channels", title: "Creating Private Channels in Teams", description: "Learn how to create and manage private channels in Microsoft Teams.", url: VIDEO_URLS.privateTeamsChannels, previewUrl: VIDEO_ASSET_URL },
       { id: "campus-wifi", title: "Connecting to Campus Wi-Fi", description: "Learn how to connect your device to campus Wi-Fi.", url: VIDEO_URLS.campusWifi },
       { id: "using-microsoft-365", title: "Using Microsoft 365", description: "Explore essential Microsoft 365 tools and services.", url: VIDEO_URLS.microsoft365 }
     ];
@@ -192,7 +194,19 @@
       return `<div class="card-bottom"><a id="${type}-${item.id}-link" class="button button-primary ${placeholder ? "placeholder-link" : ""}" href="${escapeHTML(placeholder ? "#" : item.url)}" aria-label="${label}: ${escapeHTML(item.title)}">${label}<i data-lucide="${type === "guide" ? "arrow-right" : "play"}" aria-hidden="true"></i></a></div>`;
     }
     document.getElementById("guides-grid").innerHTML = guides.map(item => `<article id="guide-${item.id}" class="card"><span class="card-icon" aria-hidden="true"><i data-lucide="${item.icon}"></i></span><h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.description)}</p>${linkMarkup(item, "guide")}</article>`).join("");
-    document.getElementById("videos-grid").innerHTML = videos.map(item => `<article id="video-${item.id}" class="card video-card"><div class="video-visual" aria-hidden="true"><span class="play-disc"><i data-lucide="play" fill="currentColor"></i></span></div><h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.description)}</p>${linkMarkup(item, "video")}</article>`).join("");
+    document.getElementById("videos-grid").innerHTML = videos.map(item => {
+      const preview = item.previewUrl
+        ? `<video class="video-preview" muted playsinline preload="metadata" aria-hidden="true"><source src="${escapeHTML(item.previewUrl)}" type="video/mp4"></video>`
+        : "";
+      return `<article id="video-${item.id}" class="card video-card"><div class="video-visual" aria-hidden="true">${preview}<span class="play-disc"><i data-lucide="play" fill="currentColor"></i></span></div><h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.description)}</p>${linkMarkup(item, "video")}</article>`;
+    }).join("");
+    document.querySelectorAll(".video-preview").forEach(video => {
+      video.addEventListener("loadedmetadata", () => {
+        if (Number.isFinite(video.duration) && video.duration > 0) {
+          video.currentTime = Math.min(1, video.duration / 2);
+        }
+      }, { once: true });
+    });
     if (window.lucide) lucide.createIcons();
     let statusTimer;
     document.addEventListener("click", event => {
