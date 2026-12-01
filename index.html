@@ -166,7 +166,11 @@
       printing: "https://raw.githubusercontent.com/snandiweera/mit-it-quick-help/main/printing.png",
       microsoft365: "https://raw.githubusercontent.com/snandiweera/mit-it-quick-help/main/MIT%20Microsoft%20365%20Student%20Guide.png"
     };
-    const VIDEO_URLS = { accountSetup: "#", campusWifi: "#", microsoft365: "#" };
+    const VIDEO_URLS = {
+      privateTeamsChannels: "https://raw.githubusercontent.com/snandiweera/mit-it-quick-help/main/Creating%20private%20channels%20in%20Teams%201.mp4",
+      campusWifi: "#",
+      microsoft365: "#"
+    };
     const guides = [
       { id: "password-reset", title: "Password Reset", description: "Follow the steps to reset your password and regain access to your account.", icon: "key-round", url: GUIDE_URLS.passwordReset },
       { id: "mfa-setup", title: "MFA Setup", description: "Set up multi-factor authentication to add an extra layer of account security.", icon: "shield-check", url: GUIDE_URLS.mfaSetup },
@@ -176,7 +180,7 @@
       { id: "microsoft-365", title: "Microsoft 365", description: "Explore the essential Microsoft 365 tools available for your studies.", icon: "grid-2x2", url: GUIDE_URLS.microsoft365 }
     ];
     const videos = [
-      { id: "account-setup", title: "Setting Up Your MIT Account", description: "Step-by-step help for setting up your MIT account.", url: VIDEO_URLS.accountSetup },
+      { id: "private-teams-channels", title: "Creating Private Channels in Teams", description: "Learn how to create and manage private channels in Microsoft Teams.", url: VIDEO_URLS.privateTeamsChannels },
       { id: "campus-wifi", title: "Connecting to Campus Wi-Fi", description: "Learn how to connect your device to campus Wi-Fi.", url: VIDEO_URLS.campusWifi },
       { id: "using-microsoft-365", title: "Using Microsoft 365", description: "Explore essential Microsoft 365 tools and services.", url: VIDEO_URLS.microsoft365 }
     ];
